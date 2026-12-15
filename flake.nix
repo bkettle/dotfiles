@@ -89,6 +89,12 @@
               home.homeDirectory = homeDirectory;
               # Lets GPU apps (Ghostty) find the distro's graphics drivers.
               targets.genericLinux.enable = pkgs.lib.mkDefault pkgs.stdenv.hostPlatform.isLinux;
+              # Where a multi-user install keeps `nix` itself. home-manager's
+              # Linux setup only adds ~/.nix-profile/bin, so without this the
+              # `nix` command depends on the distro's shell files loading Nix.
+              home.sessionPath = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+                "/nix/var/nix/profiles/default/bin"
+              ];
             }
           ];
         };

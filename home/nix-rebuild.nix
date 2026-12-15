@@ -16,6 +16,9 @@ in
   config = lib.mkIf (cfg.command != null) {
     home.packages = [
       (pkgs.writeShellScriptBin "nix-rebuild" ''
+        # Make sure `nix` is findable even if this shell never loaded Nix's
+        # setup script: multi-user installs keep it in the default profile.
+        export PATH="$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH"
         exec ${cfg.command} "$@"
       '')
     ];

@@ -56,9 +56,6 @@
 [submodule "nvim/pack/vendor/start/vim-easymotion"]
 	path = nvim/pack/vendor/start/vim-easymotion
 	url = git@github.com:easymotion/vim-easymotion.git
-[submodule "nvim/pack/vendor/start/nvim-cmp"]
-	path = nvim/pack/vendor/start/nvim-cmp
-	url = git@github.com:hrsh7th/nvim-cmp.git
 [submodule "nvim/pack/vendor/start/nvim-lspconfig"]
 	path = nvim/pack/vendor/start/nvim-lspconfig
 	url = git@github.com:neovim/nvim-lspconfig.git
@@ -71,24 +68,6 @@
 [submodule "nvim/pack/vendor/start/lightline.vim"]
 	path = nvim/pack/vendor/start/lightline.vim
 	url = git@github.com:itchyny/lightline.vim.git
-[submodule "nvim/pack/vendor/start/cmp-nvim-lsp"]
-	path = nvim/pack/vendor/start/cmp-nvim-lsp
-	url = git@github.com:hrsh7th/cmp-nvim-lsp.git
-[submodule "nvim/pack/vendor/start/cmp-buffer"]
-	path = nvim/pack/vendor/start/cmp-buffer
-	url = git@github.com:hrsh7th/cmp-buffer.git
-[submodule "nvim/pack/vendor/start/cmp-path"]
-	path = nvim/pack/vendor/start/cmp-path
-	url = git@github.com:hrsh7th/cmp-path.git
-[submodule "nvim/pack/vendor/start/cmp-cmdline"]
-	path = nvim/pack/vendor/start/cmp-cmdline
-	url = git@github.com:hrsh7th/cmp-cmdline.git
-[submodule "nvim/pack/vendor/start/ultisnips"]
-	path = nvim/pack/vendor/start/ultisnips
-	url = git@github.com:SirVer/ultisnips.git
-[submodule "nvim/pack/vendor/start/cmp-nvim-ultisnips"]
-	path = nvim/pack/vendor/start/cmp-nvim-ultisnips
-	url = git@github.com:quangnguyen30192/cmp-nvim-ultisnips.git
 [submodule "nvim/pack/vendor/start/vim-lsp-cxx-highlight"]
 	path = nvim/pack/vendor/start/vim-lsp-cxx-highlight
 	url = git@github.com:jackguo380/vim-lsp-cxx-highlight.git
@@ -104,9 +83,6 @@
 [submodule "nvim/pack/vendor/start/vimtex"]
 	path = nvim/pack/vendor/start/vimtex
 	url = git@github.com:lervag/vimtex.git
-[submodule "nvim/pack/vendor/start/cmp-omni"]
-	path = nvim/pack/vendor/start/cmp-omni
-	url = git@github.com:hrsh7th/cmp-omni.git
 [submodule "scripts/z"]
 	path = scripts/z
 	url = git@github.com:rupa/z.git

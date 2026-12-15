@@ -70,7 +70,7 @@ set noerrorbells visualbell t_vb=
 set mouse+=a
 
 " Tell Neovim to always use this venv
-let g:python3_host_prog = $HOME.'/.venvs/neovim3/bin/python'
+" let g:python3_host_prog = $HOME.'/.venvs/neovim3/bin/python'
 
 " show errors, etc in the same as the numbers
 set signcolumn=number

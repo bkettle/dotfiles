@@ -53,6 +53,7 @@
       just
       ripgrep
       tree
+      glow
     ];
 
     home.sessionPath = [

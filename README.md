@@ -70,6 +70,17 @@ To update nixpkgs, home-manager and nix-darwin: `nix flake update --flake ~/.dot
 
 Machine-specific settings that aren't version controlled go in `~/.zshrc_local`, `~/.bashrc_local` and `~/.gitconfig_local`.
 
+## Adding a program
+
+1. Find its name: `nix search nixpkgs <name>` or https://search.nixos.org/packages. Try it first with `nix shell 'nixpkgs#<name>'`.
+2. Add it:
+   - **Command-line tool, every machine:** `home.packages` in `home/default.nix`.
+   - **Tool with config:** if home-manager has a `programs.<name>` module (https://home-manager-options.extranix.com), make `home/<name>.nix` with `programs.<name> = { enable = true; ... };` and add it to the imports in `home/default.nix`. `home/tmux.nix` is a small example.
+   - **One machine only:** its host file, e.g. `home-manager.users.${user}.home.packages = [ pkgs.<name> ];` (add `pkgs` to the file's arguments).
+   - **macOS only:** `lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ pkgs.<name> ]`.
+   - **Mac app not in nixpkgs:** `casks` in `darwin/homebrew.nix`.
+3. `git add -A`, then `nix-rebuild`.
+
 ## Moving over from the old dotbot setup (work Mac)
 
 Switching `~/.dotfiles` to this layout leaves dotbot's links pointing at files that no longer exist, and home-manager stops at the first broken link it needs to replace. Delete them before switching (this only removes broken links into `~/.dotfiles`):

@@ -26,6 +26,7 @@
         path: gitignore
     ~/.config/alacritty:
     ~/.config/darktable:
+      create: true
       glob: true
       path: darktable/**
     ~/.config/aerospace/aerospace.toml:
@@ -34,6 +35,12 @@
     ~/.config/ghostty/config.ghostty:
         create: true
         path: ghostty
+    ~/.gnupg/gpg-agent.conf:
+        create: true
+        path: gnupg/gpg-agent.conf
+    ~/.config/sketchybar:
+        create: true
+        path: sketchybar
 
 - shell:
   - [git submodule update --init --recursive, Installing submodules]

@@ -37,6 +37,10 @@
 	default = upstream
   autoSetupRemote = true
 
+[user]
+  name = Ben Kettle
+  email = theyellowtoaster@gmail.com
+
 # non-version-controlled settings
 [include]
 	path = ~/.gitconfig_local

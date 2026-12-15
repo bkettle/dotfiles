@@ -42,6 +42,12 @@
     # supports both (AeroSpace, for one, otherwise uses ~/.aerospace.toml).
     xdg.enable = true;
 
+    # Turn on flakes for every nix command. nix-darwin already does this
+    # system-wide on Macs; on Linux nothing else would.
+    xdg.configFile."nix/nix.conf".text = ''
+      experimental-features = nix-command flakes
+    '';
+
     # CLI tools with no config of their own.
     home.packages = with pkgs; [
       just

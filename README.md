@@ -6,6 +6,7 @@ Configuration for my computers, as a Nix flake. On macOS, [nix-darwin](https://g
 
 ```
 flake.nix              inputs; a `default` config for any machine, plus named Macs
+install.sh             sets up a Linux machine (and Coder dev boxes); on a Mac, runs nix-rebuild
 hosts/<machine>.nix    optional: only what one machine does differently
 darwin/                nix-darwin modules shared by every Mac
   default.nix          imports the rest; user, platform, login shell
@@ -27,16 +28,22 @@ home/                  home-manager modules, every OS
 
 Each module keeps its Nix file next to any files that aren't worth translating to Nix (scripts, snippets, app-native config). Optional modules are switched with `dotfiles.<name>.enable` in a host file.
 
-## Any machine, no setup
-
-Install Nix (https://nixos.org/download/), then:
+## Linux, and any machine with no setup
 
 ```sh
-nix --extra-experimental-features 'nix-command flakes' run home-manager/master -- \
-  switch --flake github:bkettle/dotfiles#default --impure
+git clone https://github.com/bkettle/dotfiles ~/.dotfiles && ~/.dotfiles/install.sh
 ```
 
-`default` reads the platform, `$USER` and `$HOME` from the machine it runs on (that's what `--impure` allows), so nothing about the machine needs to be in this repo. After that, run `nix-rebuild` to apply changes. Works on Linux and on Macs without nix-darwin.
+`install.sh` installs Nix (multi-user if the machine runs systemd and has passwordless sudo, otherwise single-user, which works in containers), applies the `default` configuration, and sets the login shell to the distro's zsh if there is one. Without passwordless sudo, it stops and prints the one command to run first. It's safe to re-run. On a Mac it only runs `nix-rebuild`; the first nix-darwin setup is below.
+
+On a Coder dev box, set this repo as your dotfiles URL (account settings, or `coder dotfiles https://github.com/bkettle/dotfiles`). Coder clones it to `~/.config/coderv2/dotfiles` and runs `install.sh`, which links `~/.dotfiles` to that checkout.
+
+`default` reads the platform, `$USER` and `$HOME` from the machine it runs on (that's what `--impure` allows), so nothing about the machine needs to be in this repo. To apply it by hand, e.g. on a Mac without nix-darwin:
+
+```sh
+nix --extra-experimental-features 'nix-command flakes' run 'home-manager/master' -- \
+  switch --flake "$HOME/.dotfiles#default" --impure -b before-home-manager
+```
 
 ## Long-lived Macs (nix-darwin)
 
